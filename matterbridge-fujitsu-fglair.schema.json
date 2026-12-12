@@ -1,0 +1,134 @@
+{
+  "title": "Matterbridge Fujitsu FGLair",
+  "description": "matterbridge-fujitsu-fglair v. 0.1.0: Fujitsu General air conditioners through the FGLair cloud, with Ayla LAN mode for local control.",
+  "type": "object",
+  "required": ["username", "password"],
+  "properties": {
+    "name": {
+      "title": "Plugin Name",
+      "description": "Plugin name",
+      "type": "string",
+      "readOnly": true,
+      "ui:widget": "hidden"
+    },
+    "type": {
+      "title": "Plugin Type",
+      "description": "Plugin type",
+      "type": "string",
+      "readOnly": true,
+      "ui:widget": "hidden"
+    },
+    "username": {
+      "title": "FGLair Username",
+      "description": "E-mail of the FGLair app account.",
+      "type": "string",
+      "default": ""
+    },
+    "password": {
+      "title": "FGLair Password",
+      "description": "Password of the FGLair app account.",
+      "type": "string",
+      "default": "",
+      "ui:widget": "password"
+    },
+    "region": {
+      "title": "Region",
+      "description": "FGLair cloud region. Choose U.S. if not in Europe nor China.",
+      "type": "string",
+      "enum": ["eu", "us", "cn"],
+      "default": "eu"
+    },
+    "offMode": {
+      "title": "Off Mode",
+      "description": "What the unit is set to when Off is chosen in a Matter app: off, fan only or dry (as the Homebridge plugin's offMode). With fan or dry, that mode shows as Off.",
+      "type": "string",
+      "enum": ["off", "fan", "dry"],
+      "default": "off"
+    },
+    "deviceType": {
+      "title": "Matter Device Type",
+      "description": "thermostat (rendered most reliably by Apple Home) or airConditioner (Matter Room Air Conditioner with on/off and fan speed; not supported by Google Home).",
+      "type": "string",
+      "enum": ["thermostat", "airConditioner"],
+      "default": "thermostat"
+    },
+    "powerfulModeSwitch": {
+      "title": "Powerful Mode Switch",
+      "description": "Add a switch for Powerful mode (when the unit has the powerful_mode property).",
+      "type": "boolean",
+      "default": false
+    },
+    "economyModeSwitch": {
+      "title": "Economy Mode Switch",
+      "description": "Add a switch for Economy mode (when the unit has the economy_mode property).",
+      "type": "boolean",
+      "default": false
+    },
+    "energySavingFanSwitch": {
+      "title": "Energy Saving Fan Switch",
+      "description": "Add a switch for the Energy saving fan (property name unverified, see the README).",
+      "type": "boolean",
+      "default": false
+    },
+    "localMode": {
+      "title": "Local Mode",
+      "description": "Control the unit over the LAN (Ayla LAN mode) and receive its updates locally; the cloud is used when the local session fails. The unit must be able to connect to this host.",
+      "type": "boolean",
+      "default": true
+    },
+    "localIP": {
+      "title": "Local Server IP",
+      "description": "IP of this host the unit connects back to. Empty: the first IPv4 address in the unit's subnet.",
+      "type": "string",
+      "default": ""
+    },
+    "localPort": {
+      "title": "Local Server Port",
+      "description": "TCP port of the local server. 0: a random free port.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "default": 0
+    },
+    "pollInterval": {
+      "title": "Cloud Poll Interval",
+      "description": "Seconds between cloud reads (10 to 3600), only while local mode is not active.",
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 3600,
+      "default": 30
+    },
+    "whiteList": {
+      "title": "White List",
+      "description": "Only the units in the list (name or serial number) will be exposed. If the list is empty, all the units will be exposed.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "selectFrom": "name"
+    },
+    "blackList": {
+      "title": "Black List",
+      "description": "The units in the list (name or serial number) will not be exposed. If the list is empty, no units will be excluded.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "selectFrom": "name"
+    },
+    "debug": {
+      "title": "Enable Debug",
+      "description": "Enable debug mode for the plugin. Only for debugging purposes, not recommended for production use.",
+      "type": "boolean",
+      "default": false
+    },
+    "unregisterOnShutdown": {
+      "title": "Unregister On Shutdown",
+      "description": "Unregister all devices on shutdown. Only for debugging purposes, not recommended for production use.",
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

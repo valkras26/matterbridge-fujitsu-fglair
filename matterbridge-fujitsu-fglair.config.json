@@ -1,0 +1,20 @@
+{
+  "name": "matterbridge-fujitsu-fglair",
+  "type": "DynamicPlatform",
+  "username": "",
+  "password": "",
+  "region": "eu",
+  "offMode": "off",
+  "deviceType": "thermostat",
+  "powerfulModeSwitch": true,
+  "economyModeSwitch": true,
+  "energySavingFanSwitch": false,
+  "localMode": true,
+  "localIP": "",
+  "localPort": 0,
+  "pollInterval": 30,
+  "whiteList": [],
+  "blackList": [],
+  "debug": false,
+  "unregisterOnShutdown": false
+}
