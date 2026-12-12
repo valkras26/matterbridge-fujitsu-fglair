@@ -312,6 +312,48 @@ describe('LocalServer', () => {
     expect(fixed.port).toBe(freePort);
     await fixed.stop();
   });
+
+  it('should register again until the unit exchanges keys, then renew with PUT', async () => {
+    // keep_alive 2: a renewal every second
+    await server.start('127.0.0.1', { ...lanIP, keep_alive: 2 });
+    const port = server.port ?? 0;
+    await vi.waitFor(() => expect(unit.registrations.length).toBeGreaterThanOrEqual(2), { timeout: 3000 });
+    expect(unit.registrations.every((registration) => registration.method === 'POST')).toBe(true);
+
+    await callServer(port, '/local_lan/key_exchange.json', JSON.stringify({ key_exchange: keyRequest }));
+    expect(silentLog.info).toHaveBeenCalledWith('The unit exchanged keys: local session started (LAN key 42)');
+    const keyed = unit.registrations.length;
+    await vi.waitFor(() => expect(unit.registrations.length).toBeGreaterThan(keyed), { timeout: 3000 });
+    expect(unit.registrations.at(-1)?.method).toBe('PUT');
+  });
+
+  it('should register again with POST when the keyed unit stops calling', async () => {
+    let clock = 1_000_000;
+    const quiet = new LocalServer({ localIP: '127.0.0.1', fallbackKey: 'x', onValue: vi.fn(), onError, log: silentLog, devicePort: unit.port, now: (): number => clock });
+    await quiet.start('127.0.0.1', { ...lanIP, keep_alive: 2 });
+    const port = quiet.port ?? 0;
+    await callServer(port, '/local_lan/key_exchange.json', JSON.stringify({ key_exchange: keyRequest }));
+    expect(quiet.isActive()).toBe(true);
+
+    // Silent for longer than two keep-alive periods: the session is no longer active and the next renewal is a POST
+    clock += 10_000;
+    expect(quiet.isActive()).toBe(false);
+    const before = unit.registrations.length;
+    await vi.waitFor(() => expect(unit.registrations.length).toBeGreaterThan(before), { timeout: 3000 });
+    expect(unit.registrations.at(-1)?.method).toBe('POST');
+    await quiet.stop();
+  });
+
+  it('should refuse a key exchange with another LAN key and fetch the key again after the retry delay', async () => {
+    await server.start('127.0.0.1', lanIP);
+    const port = server.port ?? 0;
+    const exchange = await callServer(port, '/local_lan/key_exchange.json', JSON.stringify({ key_exchange: { ...keyRequest, key_id: 7 } }));
+    expect(exchange.status).toBe(500);
+    expect(server.isActive()).toBe(false);
+    expect(silentLog.warn).toHaveBeenCalledWith('The unit uses LAN key 7, but the cloud gave key 42');
+    await vi.waitFor(() => expect(onError).toHaveBeenCalledTimes(1));
+    expect((onError.mock.calls[0][0] as Error).message).toBe('the unit uses LAN key 7, not 42');
+  });
 });
 
 describe('LocalLink', () => {

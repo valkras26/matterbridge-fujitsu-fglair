@@ -146,7 +146,8 @@ function sendResponse(response: http.ServerResponse, statusCode: number, body?: 
  * Flow (device = the air conditioner's Wi-Fi module):
  *  1. The server POSTs `{ local_reg: { ip, notify, port, uri: '/local_lan' } }` to `http://<device>/local_reg.json`.
  *  2. The device POSTs `/local_lan/key_exchange.json`; both sides derive the AES/HMAC keys from the cloud `lanip_key`.
- *  3. The server re-registers every keep_alive - 1 seconds (PUT once keyed), with notify true when an update is queued.
+ *  3. The server re-registers every keep_alive - 1 seconds (PUT once keyed), with notify true when an update is queued;
+ *     a POST again while the device has not exchanged keys or stopped calling, so it exchanges keys again.
  *  4. The device GETs `/local_lan/commands.json`: the next queued update, or a request for the fallback property.
  *  5. The device POSTs `/local_lan/property/datapoint.json` with encrypted property values.
  */
@@ -202,6 +203,7 @@ export class LocalServer {
     if (address === null || typeof address === 'string') throw new Error('The local server has no port');
     this.port = address.port;
     await this.push(false);
+    this.startKeepAlive();
     return `http://${this.options.localIP}:${this.port}`;
   }
 
@@ -232,7 +234,46 @@ export class LocalServer {
    */
   isActive(): boolean {
     if (!this.running || this.keyExchange === undefined || this.throttleTimer !== undefined) return false;
+    return this.isHeardFrom();
+  }
+
+  /**
+   * Tell whether the device itself called within two keep-alive periods (a registration it accepted does not count)
+   *
+   * @returns {boolean} True when the device was heard from recently.
+   */
+  private isHeardFrom(): boolean {
     return this.now() - this.lastContact < 2 * this.keepAliveSeconds() * 1000 + 5000;
+  }
+
+  /**
+   * (Re)start the keep-alive timer
+   *
+   * Not in the original, which starts it only after a key exchange: a device that never calls back after the first
+   * registration (seen after quick restarts) then leaves the session dead for good.
+   *
+   * @returns {void}
+   */
+  private startKeepAlive(): void {
+    clearInterval(this.timer);
+    this.timer = setInterval(() => {
+      this.keepAlive();
+    }, this.keepAliveSeconds() * 1000);
+  }
+
+  /**
+   * Renew the registration: a PUT while the session is keyed and the device polls, else a new POST so it exchanges keys again
+   *
+   * @returns {void}
+   */
+  private keepAlive(): void {
+    if (this.keyExchange !== undefined && this.isHeardFrom()) {
+      void this.push(false);
+      return;
+    }
+    this.options.log.debug(this.keyExchange === undefined ? 'The unit has not exchanged keys: registering again' : 'The unit stopped calling: registering again');
+    this.keyExchange = undefined;
+    void this.push(false);
   }
 
   /**
@@ -306,19 +347,26 @@ export class LocalServer {
   private handleKeyExchange(response: http.ServerResponse, body: string): void {
     const keyRequest: unknown = JSON.parse(body);
     if (!this.lanip || !isRecord(keyRequest) || !isKeyRequest(keyRequest.key_exchange)) {
+      this.options.log.warn(this.lanip ? 'The unit sent a key exchange that is not understood' : 'The unit asked for a key exchange, but there is no LAN key');
       sendResponse(response, 500);
+      return;
+    }
+    const keyId = keyRequest.key_exchange.key_id;
+    if (keyId !== this.lanip.lanip_key_id) {
+      // Not in the original: the cloud gave another key, so the session cannot work until the key is fetched again.
+      this.options.log.warn(`The unit uses LAN key ${keyId}, but the cloud gave key ${this.lanip.lanip_key_id}`);
+      sendResponse(response, 500);
+      this.networkErrorHandler(new Error(`the unit uses LAN key ${keyId}, not ${this.lanip.lanip_key_id}`));
       return;
     }
     const keyResponse = (this.options.createKeyResponse ?? createKeyResponse)();
     this.keyExchange = new KeyExchange(this.lanip.lanip_key, keyRequest.key_exchange, keyResponse);
     this.lastContact = this.now();
     sendResponse(response, 200, keyResponse);
-    clearInterval(this.timer);
+    this.options.log.info(`The unit exchanged keys: local session started (LAN key ${keyId})`);
     clearTimeout(this.throttleTimer);
     this.throttleTimer = undefined;
-    this.timer = setInterval(() => {
-      void this.push(false);
-    }, this.keepAliveSeconds() * 1000);
+    this.startKeepAlive();
   }
 
   /**
@@ -354,6 +402,7 @@ export class LocalServer {
   private handleDataPoint(response: http.ServerResponse, body: string): void {
     const point = this.keyExchange?.decrypt(body);
     if (!isDatapoint(point)) {
+      this.options.log.debug('A datapoint from the unit does not decrypt: waiting for a new key exchange');
       this.keyExchange = undefined;
       sendResponse(response, 200);
       return;
@@ -375,7 +424,6 @@ export class LocalServer {
   private async push(notify: boolean): Promise<boolean> {
     try {
       await this.send(notify);
-      this.lastContact = this.now();
       clearTimeout(this.throttleTimer);
       this.throttleTimer = undefined;
       return true;
