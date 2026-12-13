@@ -67,13 +67,24 @@ The Matter Thermostat device type does not allow a FanControl server, so fan spe
 | `localPort`                                                        | `0`          | Port of the local server; 0 picks a free port (the original always did)                                      |
 | `pollInterval`                                                     | `30`         | Cloud poll interval in seconds while local mode is not active                                                |
 
-## Not verified against a real unit
+## Install
 
-The code is unit-tested with the cloud and the unit mocked only. In particular:
+In the Matterbridge frontend, open **Install plugins**, enter `matterbridge-fujitsu-fglair` and install it, then restart Matterbridge and fill in the plugin configuration (FGLair account and region).
 
-- The cloud write path (`POST /apiv1/properties/{key}/datapoints.json`) and the token refresh body (`{ "user": { "refresh_token": ... } }`) are not used by the working Homebridge plugin (it writes over the LAN and only signs in).
-- `powerful_mode` and `economy_mode` are not used by the Homebridge plugin (its switches never reach the unit); the names come from other FGLair clients. The Energy saving fan property name (`energy_save_fan` / `energy_saving_fan`) is a guess: the switch is only added when the unit lists such a property.
-- Whether the unit posts every change over the LAN (the plugin does not poll the cloud while local mode is active), and whether cloud property values are fresh when the unit is used from the remote control.
+From a terminal: `npm install -g matterbridge-fujitsu-fglair --omit=dev`, then `matterbridge -add matterbridge-fujitsu-fglair`.
+
+## Tested
+
+Tested on one unit with Matterbridge 3.11.7 and Apple Home, in local (LAN) mode: key exchange and local session, Heat, Off, set temperature, fan speed (with `fanAutoAsMedium`) and the Economy switch.
+
+Not tested against a real unit yet:
+
+- The cloud write path (`POST /apiv1/properties/{key}/datapoints.json`) and the token refresh body (`{ "user": { "refresh_token": ... } }`): the plugin only uses them when the local session is down.
+- The Powerful switch and the Energy saving fan switch. The Energy saving fan property name (`energy_save_fan` / `energy_saving_fan`) is a guess: the switch is only added when the unit lists such a property.
+- Cool, Dry, Fan only and Auto.
+- Whether cloud property values are fresh when the unit is used from the remote control.
+
+Apple Home sends Cool when Auto is picked on a Room Air Conditioner (`airConditioner`); Auto works with `thermostat`.
 
 ## Development
 

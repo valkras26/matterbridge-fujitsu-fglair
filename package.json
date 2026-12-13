@@ -4,7 +4,14 @@
   "description": "Matterbridge plugin for Fujitsu General air conditioners controlled through the FGLair (Ayla Networks) cloud",
   "author": "Valentin Krastev",
   "license": "Apache-2.0",
-  "private": true,
+  "homepage": "https://github.com/valkras26/matterbridge-fujitsu-fglair#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/valkras26/matterbridge-fujitsu-fglair.git"
+  },
+  "bugs": {
+    "url": "https://github.com/valkras26/matterbridge-fujitsu-fglair/issues"
+  },
   "keywords": [
     "matterbridge",
     "plugin",
