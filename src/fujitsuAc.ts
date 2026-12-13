@@ -21,7 +21,7 @@
  * limitations under the License.
  */
 
-import { MatterbridgeEndpoint, onOffLightSwitch, thermostat } from 'matterbridge';
+import { MatterbridgeEndpoint, onOffPlugInUnit, thermostat } from 'matterbridge';
 import { AirConditioner } from 'matterbridge/devices';
 import type { AnsiLogger } from 'matterbridge/logger';
 import type { ActionContext } from 'matterbridge/matter';
@@ -314,7 +314,7 @@ export class FujitsuAc {
         continue;
       }
       const name = `${this.name} ${definition.label}`.slice(0, 32);
-      const endpoint = new MatterbridgeEndpoint(onOffLightSwitch, { id: `fglair-${this.dsn}-${kind}` })
+      const endpoint = new MatterbridgeEndpoint(onOffPlugInUnit, { id: `fglair-${this.dsn}-${kind}` })
         .createDefaultIdentifyClusterServer()
         .createDefaultBridgedDeviceBasicInformationClusterServer(
           name,
@@ -325,7 +325,7 @@ export class FujitsuAc {
           1,
           device.sw_version ?? '1.0.0',
         )
-        .createOnOffClusterServer(getNumber(this.properties, property) === 1)
+        .createDefaultOnOffClusterServer(getNumber(this.properties, property) === 1)
         .addRequiredClusters();
       this.switches.push({ kind, property, endpoint });
     }

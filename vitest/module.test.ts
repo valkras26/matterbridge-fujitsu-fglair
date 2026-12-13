@@ -195,6 +195,8 @@ describe('Matterbridge Fujitsu FGLair platform', () => {
     ac = platform.airConditioners[0];
     expect(ac.name).toBe('Living Room');
     expect(ac.switches.map((entry) => entry.kind)).toEqual(['powerful', 'economy']);
+    // On/Off Plug-in Unit: a switch the controllers can toggle (an On/Off Light Switch is a remote, which Apple Home hides)
+    expect(ac.switches.map((entry) => entry.endpoint.deviceType)).toEqual([0x010a, 0x010a]);
 
     const thermostat = ac.endpoint;
     expect(thermostat.getAttribute(Thermostat, 'systemMode')).toBe(Thermostat.SystemMode.Cool);

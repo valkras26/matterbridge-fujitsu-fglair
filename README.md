@@ -24,7 +24,7 @@ Matterbridge must run with host networking (or otherwise be reachable from the u
 | derived                                                      | `thermostatRunningMode`, `thermostatRunningState`                                 | Heating/cooling when 0.5 °C away from the target, as the original                                                                        |
 | `fan_speed` 0 quiet, 1 low, 2 medium, 3 high, 4 auto         | FanControl (Room Air Conditioner only) `fanMode` / `percentSetting`               | quiet 10 %, low 33 %, medium 66 %, high 100 %, auto = Auto                                                                               |
 | on/off                                                       | OnOff (Room Air Conditioner only)                                                 | Off sends `offMode`; On restores the last mode                                                                                           |
-| `powerful_mode`, `economy_mode` 0/1                          | extra On/Off switch endpoints                                                     | Only when the unit lists the property                                                                                                    |
+| `powerful_mode`, `economy_mode` 0/1                          | extra On/Off Plug-in Unit (outlet) endpoints                                      | Only when the unit lists the property                                                                                                    |
 
 The Matter Thermostat device type does not allow a FanControl server, so fan speed is only exposed with `deviceType: airConditioner`.
 
