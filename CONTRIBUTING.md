@@ -1,8 +1,6 @@
 # Contributing (v.1.0.1)
 
-Thanks for taking the time to contribute to Matterbridge.
-
-This guide is intentionally **repository-agnostic** so it can be reused across Matterbridge repositories. Each repository may also include extra instructions in its `README*` files. When in doubt, follow the repo-specific documentation.
+Thanks for taking the time to contribute to this Matterbridge plugin.
 
 ## Ways to Contribute
 
@@ -53,4 +51,4 @@ When filing a bug report, please include:
 
 ## Security
 
-If you believe you’ve found a security issue, avoid posting sensitive details publicly. Contact the maintainers through GitHub or Discord group.
+If you believe you’ve found a security issue, avoid posting sensitive details publicly. Contact the maintainer through GitHub.

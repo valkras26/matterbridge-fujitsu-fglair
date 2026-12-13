@@ -6,12 +6,8 @@
     "vitest.explorer",
     "ms-azuretools.vscode-containers",
     "anthropic.claude-code",
-    "github.copilot-chat",
     "github.vscode-github-actions",
-    "github.vscode-pull-request-github",
-    "openai.chatgpt",
-    "google.google-antigravity",
-    "danlambiase.lmstudio-copilot-provider"
+    "github.vscode-pull-request-github"
   ],
   "unwantedRecommendations": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode", "firsttris.vscode-jest-runner"]
 }

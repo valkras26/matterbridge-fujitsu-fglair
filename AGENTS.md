@@ -68,11 +68,4 @@ Before doing anything in this repo, read `~/.agents/AGENTS.md` and apply it.
 For task-specific guidance, read relevant files in [.agents/rules](./.agents/rules/):
 
 - `.agents/rules/testing.instructions.md` for testing and validation expectations;
-- `.agents/rules/matterbridge.instructions.md` for guidance on creating and registering Matterbridge endpoints in a plugin;
-- `.agents/rules/plugin-frontend.instructions.md` for guidance on plugin frontend SPAs and custom REST APIs;
-- `.agents/rules/chip-tests.instructions.md` for guidance on the CHIP conformance test harness.
-
-The following workflows are available as skills in [.agents/skills](./.agents/skills/), discovered automatically and invocable with `$<name>` (Codex), `@<name>` (Bionic / LM Studio) or `/<name>` (Claude Code, Copilot, Gemini / Antigravity):
-
-- `$verify-agent-context` for verifying which coding agent is running and that it loaded the shared instructions, rules and skills from AGENTS.md and `.agents/`.
-- `$chip-tool` for pairing or unpairing Matterbridge, resetting the local CHIP Tool storage, and running commands or reading and writing attributes with CHIP Tool.
+- `.agents/rules/matterbridge.instructions.md` for guidance on creating and registering Matterbridge endpoints in a plugin.

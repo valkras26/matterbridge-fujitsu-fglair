@@ -111,7 +111,7 @@ Every source and test file starts with a JSDoc header block, before anything els
 
 ## 13. Commit Messages
 
-Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). The full rules are in [.github/commit-message-instructions.md](.github/commit-message-instructions.md).
+Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
 - First line: `<type>(<optional scope>): <subject>`, with type one of `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - Imperative, lower case first line; no period.

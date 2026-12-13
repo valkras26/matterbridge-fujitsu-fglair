@@ -46,7 +46,6 @@
   "chat.useCustomizationsInParentRepositories": true, // Default false.
   "chat.useAgentsMdFile": true, // Load AGENTS.md at the workspace root as always-on instructions.
   "chat.useNestedAgentsMdFiles": true, // Also load nested AGENTS.md files in subfolders. Experimental.
-  "github.copilot.chat.commitMessageGeneration.instructions": [{ "file": ".github/commit-message-instructions.md" }], // Conventional Commits for the Source Control "Generate Commit Message" button.
   "chat.tools.urls.autoApprove": {
     // Allow chat tools to access these domains without approval.
     "api.github.com": true,
