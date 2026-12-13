@@ -70,6 +70,12 @@
       "type": "boolean",
       "default": false
     },
+    "fanAutoAsMedium": {
+      "title": "Show the Auto fan speed as Medium",
+      "description": "Room Air Conditioner only: show a unit whose fan is on auto as Medium (66 %). Apple Home has no fan Auto and locks the fan slider while the fan is on auto.",
+      "type": "boolean",
+      "default": false
+    },
     "localMode": {
       "title": "Local Mode",
       "description": "Control the unit over the LAN (Ayla LAN mode) and receive its updates locally; the cloud is used when the local session fails. The unit must be able to connect to this host.",

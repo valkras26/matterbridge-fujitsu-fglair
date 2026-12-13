@@ -42,6 +42,7 @@ The Matter Thermostat device type does not allow a FanControl server, so fan spe
   "powerfulModeSwitch": true,
   "economyModeSwitch": true,
   "energySavingFanSwitch": false,
+  "fanAutoAsMedium": false,
   "localMode": true,
   "localIP": "",
   "localPort": 0,
@@ -53,17 +54,18 @@ The Matter Thermostat device type does not allow a FanControl server, so fan spe
 }
 ```
 
-| Option                                                             | Default      | Meaning                                                                                      |
-| ------------------------------------------------------------------ | ------------ | -------------------------------------------------------------------------------------------- |
-| `username`, `password`                                             |              | FGLair account                                                                               |
-| `region`                                                           | `eu`         | `eu`, `us` or `cn` (anything else is treated as `us`, as the original)                       |
-| `offMode`                                                          | `off`        | What Matter Off sets on the unit: `off`, `fan` or `dry`                                      |
-| `deviceType`                                                       | `thermostat` | `thermostat` or `airConditioner`                                                             |
-| `powerfulModeSwitch`, `economyModeSwitch`, `energySavingFanSwitch` | `false`      | Extra switches                                                                               |
-| `localMode`                                                        | `true`       | Use Ayla LAN mode when possible                                                              |
-| `localIP`                                                          | empty        | IP of this host the unit connects to; empty picks the host IPv4 address in the unit's subnet |
-| `localPort`                                                        | `0`          | Port of the local server; 0 picks a free port (the original always did)                      |
-| `pollInterval`                                                     | `30`         | Cloud poll interval in seconds while local mode is not active                                |
+| Option                                                             | Default      | Meaning                                                                                                      |
+| ------------------------------------------------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------ |
+| `username`, `password`                                             |              | FGLair account                                                                                               |
+| `region`                                                           | `eu`         | `eu`, `us` or `cn` (anything else is treated as `us`, as the original)                                       |
+| `offMode`                                                          | `off`        | What Matter Off sets on the unit: `off`, `fan` or `dry`                                                      |
+| `deviceType`                                                       | `thermostat` | `thermostat` or `airConditioner`                                                                             |
+| `powerfulModeSwitch`, `economyModeSwitch`, `energySavingFanSwitch` | `false`      | Extra switches                                                                                               |
+| `fanAutoAsMedium`                                                  | `false`      | Show auto fan as medium (66 %): Apple Home has no fan Auto and locks the fan slider while the fan is on auto |
+| `localMode`                                                        | `true`       | Use Ayla LAN mode when possible                                                                              |
+| `localIP`                                                          | empty        | IP of this host the unit connects to; empty picks the host IPv4 address in the unit's subnet                 |
+| `localPort`                                                        | `0`          | Port of the local server; 0 picks a free port (the original always did)                                      |
+| `pollInterval`                                                     | `30`         | Cloud poll interval in seconds while local mode is not active                                                |
 
 ## Not verified against a real unit
 

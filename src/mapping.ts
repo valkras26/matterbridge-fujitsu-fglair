@@ -191,12 +191,17 @@ export interface FanControlValues {
  *
  * Quiet and Low share the Matter Low range (1-33 %): quiet is 10 %, low is 33 %, medium 66 %, high 100 %.
  *
+ * Edge case: Matter shows Auto with a null PercentSetting, and Apple Home then locks the fan slider. With `autoAsMedium`
+ * Auto is shown as medium (66 %) instead, so the slider stays usable.
+ *
  * @param {number} [fanSpeed] The Fujitsu `fan_speed`.
+ * @param {boolean} [autoAsMedium] Show auto as medium (option fanAutoAsMedium).
  * @returns {FanControlValues | undefined} The values, or undefined when the speed is unknown.
  */
-export function toFanControl(fanSpeed?: number): FanControlValues | undefined {
+export function toFanControl(fanSpeed?: number, autoAsMedium = false): FanControlValues | undefined {
   switch (fanSpeed) {
     case FujitsuFanSpeed.Auto:
+      if (autoAsMedium) return { fanMode: FanControl.FanMode.Medium, percentSetting: 66, percentCurrent: 66 };
       return { fanMode: FanControl.FanMode.Auto, percentSetting: null, percentCurrent: 50 };
     case FujitsuFanSpeed.Quiet:
       return { fanMode: FanControl.FanMode.Low, percentSetting: 10, percentCurrent: 10 };

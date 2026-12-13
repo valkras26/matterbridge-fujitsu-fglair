@@ -49,6 +49,8 @@ export type FGLairPlatformConfig = BasePlatformConfig & {
   economyModeSwitch: boolean;
   /** Add an Energy saving fan switch. */
   energySavingFanSwitch: boolean;
+  /** Show the auto fan speed as medium (default false), for Apple Home, which locks the fan slider in Auto. */
+  fanAutoAsMedium?: boolean;
   /** Control the unit over the LAN (Ayla LAN mode) when possible. Default true. */
   localMode?: boolean;
   /** IP of this host the unit connects to; derived when empty. */
@@ -229,6 +231,7 @@ export class FGLairPlatform extends MatterbridgeDynamicPlatform {
             economy: this.config.economyModeSwitch,
             energySavingFan: this.config.energySavingFanSwitch,
           },
+          fanAutoAsMedium: this.config.fanAutoAsMedium === true,
           vendorId: this.matterbridge.aggregatorVendorId,
         });
         this.setSelectDevice(device.dsn, airConditioner.name);

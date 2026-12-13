@@ -58,6 +58,8 @@ export interface FujitsuAcOptions {
   offMode: OffMode;
   /** Which extra switches to add (when the unit has the property). */
   switches: Readonly<Record<SwitchKind, boolean>>;
+  /** Show the auto fan speed as medium, for Apple Home, which locks the fan slider in Auto. */
+  fanAutoAsMedium?: boolean;
   /** Vendor id for the bridged basic information. */
   vendorId: number;
   /** Wait for more Matter changes before writing, in ms. Default 300. */
@@ -424,7 +426,7 @@ export class FujitsuAc {
    * @returns {Promise<void>} Resolves when the attributes are updated.
    */
   private async pushFan(fanSpeed: number | undefined): Promise<void> {
-    const fan = toFanControl(fanSpeed);
+    const fan = toFanControl(fanSpeed, this.options.fanAutoAsMedium === true);
     if (fan === undefined) return;
     // A PercentSetting sets the FanMode of its range, and FanMode Auto sets PercentSetting to null.
     if (fan.percentSetting === null) await this.endpoint.updateAttribute(FanControl, 'fanMode', fan.fanMode, this.log);

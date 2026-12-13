@@ -65,6 +65,8 @@ describe('state to Matter', () => {
 
   it('should map the fan speeds to FanControl', () => {
     expect(toFanControl(4)).toEqual({ fanMode: FanControl.FanMode.Auto, percentSetting: null, percentCurrent: 50 });
+    expect(toFanControl(4, true)).toEqual({ fanMode: FanControl.FanMode.Medium, percentSetting: 66, percentCurrent: 66 });
+    expect(toFanControl(3, true)?.percentSetting).toBe(100);
     expect(toFanControl(0)?.percentSetting).toBe(10);
     expect(toFanControl(1)).toMatchObject({ fanMode: FanControl.FanMode.Low, percentSetting: 33 });
     expect(toFanControl(2)).toMatchObject({ fanMode: FanControl.FanMode.Medium, percentSetting: 66 });
