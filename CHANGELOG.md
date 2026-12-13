@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-13
+
+### Removed
+
+- The unused `node-ansi-logger` and `node-persist-manager` dependencies inherited from the plugin template: the plugin now has no runtime dependencies (it only uses Matterbridge and Node.js built-in modules).
+
 ## [0.1.1] - 2026-12-13
 
 ### Changed
