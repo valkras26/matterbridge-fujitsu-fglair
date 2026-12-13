@@ -1,6 +1,6 @@
 {
   "name": "matterbridge-fujitsu-fglair",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Matterbridge plugin for Fujitsu General air conditioners controlled through the FGLair (Ayla Networks) cloud",
   "author": "Valentin Krastev",
   "license": "Apache-2.0",
