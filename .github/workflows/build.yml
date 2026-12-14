@@ -27,13 +27,8 @@ jobs:
       fail-fast: false
       matrix:
         node-version: [22.x, 24.x, 26.x]
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        # GitHub's macOS runners are scarce (queued jobs get cancelled), so macOS runs one Node.js version.
-        exclude:
-          - os: macos-latest
-            node-version: 22.x
-          - os: macos-latest
-            node-version: 26.x
+        # No macOS: the plugin is plain Node.js, and GitHub's macOS runners are often unavailable (jobs get cancelled).
+        os: [ubuntu-latest, windows-latest]
 
     steps:
       - name: Checkout repository
