@@ -1,7 +1,7 @@
 /**
  * @file vitest/local.test.ts
  * @description Tests of the Ayla LAN mode: key derivation, the local server against a fake unit on 127.0.0.1, and the session restart.
- * @author Valentin Krastev
+ * @author valkras26
  */
 
 import crypto from 'node:crypto';

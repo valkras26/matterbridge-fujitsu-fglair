@@ -1,7 +1,7 @@
 /**
  * @file vitest/module.test.ts
  * @description Tests of the platform: discovery, cloud state pushed into Matter, Matter changes written to the cloud or the LAN.
- * @author Valentin Krastev
+ * @author valkras26
  */
 
 /**

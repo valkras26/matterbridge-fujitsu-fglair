@@ -1,12 +1,12 @@
 /**
  * @file src/fglair/lanCrypto.ts
  * @description Ayla LAN mode messages and key exchange (HMAC-SHA256 key derivation, AES-256-CBC with chained IV, zero padding).
- * @author Valentin Krastev
+ * @author valkras26
  * @created 2026-12-12
  * @version 0.1.0
  * @license Apache-2.0
  *
- * Copyright 2026 Valentin Krastev.
+ * Copyright 2026 valkras26.
  *
  * Ported from homebridge-fujitsu-hvac 1.4.3 (src/api/serverModels.ts),
  * Copyright (c) 2022 Daniel Hyckenberg, MIT License. See the NOTICE file.

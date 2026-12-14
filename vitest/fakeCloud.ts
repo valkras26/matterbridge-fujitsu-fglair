@@ -1,7 +1,7 @@
 /**
  * @file vitest/fakeCloud.ts
  * @description FGLair cloud fixtures (shaped after what homebridge-fujitsu-hvac 1.4.3 reads) and a recording fake fetch.
- * @author Valentin Krastev
+ * @author valkras26
  */
 
 import type { HttpFetch, HttpRequest } from '../src/fglair/client.js';

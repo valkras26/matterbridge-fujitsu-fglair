@@ -1,12 +1,12 @@
 /**
  * @file src/fglair/models.ts
  * @description FGLair (Ayla Networks) cloud data shapes, regions and Fujitsu property encodings.
- * @author Valentin Krastev
+ * @author valkras26
  * @created 2026-12-12
  * @version 0.1.0
  * @license Apache-2.0
  *
- * Copyright 2026 Valentin Krastev.
+ * Copyright 2026 valkras26.
  *
  * Portions ported from homebridge-fujitsu-hvac 1.4.3 (src/api/models.ts),
  * Copyright (c) 2022 Daniel Hyckenberg, MIT License. See the NOTICE file.

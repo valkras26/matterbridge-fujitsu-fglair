@@ -1,7 +1,7 @@
 /**
  * @file vitest/client.test.ts
  * @description Tests of the FGLair cloud client with the HTTP layer mocked.
- * @author Valentin Krastev
+ * @author valkras26
  */
 
 import { FGLairClient, FGLairError } from '../src/fglair/client.js';

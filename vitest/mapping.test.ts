@@ -1,7 +1,7 @@
 /**
  * @file vitest/mapping.test.ts
  * @description Tests of the mapping between the Fujitsu properties and the Matter attributes.
- * @author Valentin Krastev
+ * @author valkras26
  */
 
 import { FanControl, Thermostat } from 'matterbridge/matter/clusters';

@@ -1,12 +1,12 @@
 /**
  * @file src/module.ts
  * @description Matterbridge platform for Fujitsu General air conditioners on the FGLair cloud, with Ayla LAN mode.
- * @author Valentin Krastev
+ * @author valkras26
  * @created 2026-12-12
  * @version 0.1.0
  * @license Apache-2.0
  *
- * Copyright 2026 Valentin Krastev.
+ * Copyright 2026 valkras26.
  * Based on the Matterbridge plugin template, Copyright 2025, 2026, 2027 Luca Liguori.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");

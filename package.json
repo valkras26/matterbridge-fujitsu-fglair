@@ -1,8 +1,8 @@
 {
   "name": "matterbridge-fujitsu-fglair",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Matterbridge Fujitsu FGLair",
-  "author": "Valentin Krastev",
+  "author": "valkras26",
   "license": "Apache-2.0",
   "homepage": "https://github.com/valkras26/matterbridge-fujitsu-fglair#readme",
   "repository": {

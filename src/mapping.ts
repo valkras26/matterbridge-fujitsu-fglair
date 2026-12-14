@@ -1,12 +1,12 @@
 /**
  * @file src/mapping.ts
  * @description Pure mapping between the Fujitsu FGLair properties and the Matter Thermostat, OnOff and FanControl attributes.
- * @author Valentin Krastev
+ * @author valkras26
  * @created 2026-12-12
  * @version 0.1.0
  * @license Apache-2.0
  *
- * Copyright 2026 Valentin Krastev.
+ * Copyright 2026 valkras26.
  *
  * The temperature encodings, mode and fan speed values and the off-mode behavior are ported from
  * homebridge-fujitsu-hvac 1.4.3 (src/platformAccessory.ts), Copyright (c) 2022 Daniel Hyckenberg, MIT License.

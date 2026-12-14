@@ -1,12 +1,12 @@
 /**
  * @file src/localLink.ts
  * @description The LAN mode session of one air conditioner: start, restart after errors, and the health used for the fallback to the cloud.
- * @author Valentin Krastev
+ * @author valkras26
  * @created 2026-12-12
  * @version 0.1.0
  * @license Apache-2.0
  *
- * Copyright 2026 Valentin Krastev.
+ * Copyright 2026 valkras26.
  *
  * The start and restart logic is ported from homebridge-fujitsu-hvac 1.4.3 (src/platformAccessory.ts
  * `startLocalServer`, `errorHandler` and `getIP`), Copyright (c) 2022 Daniel Hyckenberg, MIT License. See the NOTICE file.

@@ -1,12 +1,12 @@
 /**
  * @file src/fglair/client.ts
  * @description FGLair (Ayla Networks) cloud client: sign in, token refresh, devices, properties and datapoints.
- * @author Valentin Krastev
+ * @author valkras26
  * @created 2026-12-12
  * @version 0.1.0
  * @license Apache-2.0
  *
- * Copyright 2026 Valentin Krastev.
+ * Copyright 2026 valkras26.
  *
  * Portions ported from homebridge-fujitsu-hvac 1.4.3 (src/api/fglair.ts),
  * Copyright (c) 2022 Daniel Hyckenberg, MIT License. See the NOTICE file.
